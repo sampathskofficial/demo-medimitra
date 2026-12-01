@@ -49,6 +49,22 @@ class Store:
             self.state = None
 
 
+PAGES_HEAD = (
+    '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+    '<meta name="description" content="Clickable MediMitra demo: WhatsApp appointment booking with live '
+    'reception, doctor and admin screens. Sample data only.">\n</head>\n<body>\n'
+)
+
+
+def build_pages() -> Path:
+    """Writes docs/index.html, the standalone page GitHub Pages serves (no server, runs in one tab)."""
+    out = PAGE.parent.parent / "docs" / "index.html"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(PAGES_HEAD + PAGE.read_text(encoding="utf-8") + "\n</body>\n</html>\n", encoding="utf-8")
+    return out
+
+
 def page_html() -> bytes:
     body = PAGE.read_text(encoding="utf-8")
     head = (
@@ -129,7 +145,11 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Run the MediMitra demo")
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--host", default="0.0.0.0", help="0.0.0.0 lets phones on the same Wi-Fi connect")
+    ap.add_argument("--build-pages", action="store_true", help="write docs/index.html for GitHub Pages and exit")
     args = ap.parse_args()
+    if args.build_pages:
+        print(f"Wrote {build_pages()}")
+        return
     httpd = ThreadingHTTPServer((args.host, args.port), make_handler(Store()))
     print(f"MediMitra demo running on http://localhost:{args.port}")
     ip = lan_address()

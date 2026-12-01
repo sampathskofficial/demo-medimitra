@@ -55,6 +55,7 @@ twice) starts a fresh sample day.
 | --- | --- |
 | `static/index.html` | The whole demo: chat engine, hospital screens, sample data. No build step. |
 | `app.py` | A small Python server (standard library only) that serves the page and keeps one shared copy of the demo so several screens stay in step. |
+| `docs/index.html` | The same page as a standalone file for GitHub Pages. Refresh it after editing `static/index.html` with `python3 app.py --build-pages`. |
 | `tests/test_app.py` | Tests for the server: `python3 -m unittest discover -s tests` |
 
 ## Shown in the demo but not in the real product yet
